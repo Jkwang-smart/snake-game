@@ -487,9 +487,7 @@
     var next = KEYS[key] || KEYS[String(key).toLowerCase()];
     if (!next) return;
     ev.preventDefault();
-    if (state === 'ready' || state === 'over') {
-      start();
-    }
+    if (state === 'ready') start();
     if (state !== 'running') return;
     turn(next);
   });
@@ -524,7 +522,7 @@
     } else {
       next = { x: 0, y: dy > 0 ? 1 : -1 };
     }
-    if (state === 'ready' || state === 'over') start();
+    if (state === 'ready') start();
     if (state !== 'running') return;
     turn(next);
   }, { passive: true });
@@ -540,7 +538,7 @@
   for (var i = 0; i < padButtons.length; i++) {
     padButtons[i].addEventListener('click', function (ev) {
       var name = ev.currentTarget.getAttribute('data-dir');
-      if (state === 'ready' || state === 'over') start();
+      if (state === 'ready') start();
       if (state !== 'running') return;
       turn(DIRS[name]);
     });
