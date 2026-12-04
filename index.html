@@ -304,7 +304,7 @@
     }
   }
 
-  function gameOver() {
+  function gameOver(cause) {
     state = 'over';
     if (score > best) {
       best = score;
@@ -315,7 +315,7 @@
         /* 隐私模式下写入可能失败，忽略即可 */
       }
     }
-    showOverlay('游戏结束', '本局得分 ' + score + ' · 最高 ' + best, '再来一局');
+    showOverlay(cause === 'self' ? '咬到自己了' : '撞到墙了', '本局得分 ' + score + ' · 最高 ' + best, '再来一局');
   }
 
   function turn(next) {
@@ -339,8 +339,13 @@
     }
     var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
-    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || hitsSelf(head)) {
-      gameOver();
+    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+      gameOver('wall');
+      return;
+    }
+
+    if (hitsSelf(head)) {
+      gameOver('self');
       return;
     }
 
